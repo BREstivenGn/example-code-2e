@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- encoding: utf-8 -*-
 
-# isis2json.py: convert ISIS and ISO-2709 files to JSON
+# isis2json.py: convertir archivos ISIS e ISO-2709 a JSON
 #
 # Copyright (C) 2010 BIREME/PAHO/WHO
 #
@@ -165,7 +165,7 @@ def write_json(input_gen, file_name, output, qty, skip, id_tag,  # <3>
             elif mfn:
                 record['_id'] = record[ISIS_MFN_KEY]
             if prefix:
-                # iterate over a fixed sequence of tags
+                # iterar sobre una secuencia fija de etiquetas
                 for tag in tuple(record):
                     if str(tag).isdigit():
                         record[prefix+tag] = record[tag]
@@ -181,11 +181,11 @@ def write_json(input_gen, file_name, output, qty, skip, id_tag,  # <3>
 
 
 def main():  # <4>
-    # create the parser
+    # crear el analizador
     parser = argparse.ArgumentParser(
         description='Convert an ISIS .mst or .iso file to a JSON array')
 
-    # add the arguments
+    # añadir los argumentos
     parser.add_argument(
         'file_name', metavar='INPUT.(mst|iso)',
         help='.mst or .iso file to read')
@@ -238,7 +238,7 @@ def main():  # <4>
         help='repeat operation, saving multiple JSON files'
              ' (default=1, use -r 0 to repeat until end of input)')
     '''
-    # parse the command line
+    # analizar la línea de comandos
     args = parser.parse_args()
     if args.file_name.lower().endswith('.mst'):
         input_gen_func = iter_mst_records  # <5>

@@ -1,5 +1,5 @@
 # classic_strategy.py
-# Strategy pattern -- classic implementation
+# Patrón Strategy: implementación clásica
 
 """
 # tag::CLASSIC_STRATEGY_TESTS[]

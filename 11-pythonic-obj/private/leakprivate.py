@@ -7,7 +7,7 @@ import Confidential
 message = Confidential('top secret text')
 fields = Confidential.getDeclaredFields()
 for field in fields:
-    # list private fields only
+    # enumerar solo los campos privados
     if Modifier.isPrivate(field.getModifiers()):
         field.setAccessible(True) # break the lock
         print 'field:', field

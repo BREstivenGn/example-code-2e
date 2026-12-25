@@ -1,5 +1,5 @@
 # strategy_param.py
-# Strategy pattern -- parametrized with closure
+# Patrón Strategy: parametrizado con una clausura
 
 """
     >>> joe = Customer('John Doe', 0)

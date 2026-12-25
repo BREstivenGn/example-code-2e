@@ -1,20 +1,9 @@
-# Examples from Python in a Nutshell, 3rd edition
+# Ejemplos de Python in a Nutshell, 3.ª edición
 
-The metaclass `MetaBunch` example in `original/bunch.py` is an exact copy of the
-last example in the _How a Metaclass Creates a Class_ section of 
-_Chapter 4: Object Oriented Python_ from  
-[_Python in a Nutshell, 3rd edition_](https://learning.oreilly.com/library/view/python-in-a/9781491913833)
-by Alex Martelli, Anna Ravenscroft, and Steve Holden.
+El ejemplo de la metaclase `MetaBunch` en `original/bunch.py` reproduce el último ejemplo de la sección _How a Metaclass Creates a Class_, del capítulo 4 de [Python in a Nutshell, 3rd edition](https://learning.oreilly.com/library/view/python-in-a/9781491913833), de Alex Martelli, Anna Ravenscroft y Steve Holden.
 
-The version in `pre3.6/bunch.py` is slightly simplified by taking advantage
-of Python 3 `super()` and removing comments and docstrings,
-to make it easier to compare to the `from3.6` version.
+La versión de `pre3.6/bunch.py` se simplifica usando `super()` de Python 3 y eliminando comentarios y docstrings para facilitar la comparación con `from3.6`.
 
-The version in `from3.6/bunch.py` is further simplified by taking advantage
-of the order-preserving `dict` that appeared in Python 3.6,
-as well as other simplifications,
-such as leveraging closures in `__init__` and `__repr__` 
-to avoid adding a `__defaults__` mapping to the class.
+La versión de `from3.6/bunch.py` aprovecha el orden de inserción de `dict` introducido en Python 3.6. También usa clausuras en `__init__` y `__repr__` para evitar añadir un mapa `__defaults__` a la clase.
 
-The external behavior of all three versions is the same, and
-the test files `bunch_test.py` are identical in the three directories.
+El comportamiento externo de las tres versiones es igual y los archivos de prueba `bunch_test.py` son idénticos en los tres directorios.

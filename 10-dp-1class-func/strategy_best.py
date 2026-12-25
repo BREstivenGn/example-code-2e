@@ -1,6 +1,6 @@
 # strategy_best.py
-# Strategy pattern -- function-based implementation
-# selecting best promotion from static list of functions
+# Patrón Strategy: implementación con funciones
+# seleccionar la mejor promoción de una lista estática de funciones
 
 """
     >>> from strategy import Customer, LineItem

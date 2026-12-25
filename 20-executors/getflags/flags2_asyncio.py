@@ -16,8 +16,8 @@ import tqdm  # type: ignore
 
 from flags2_common import main, DownloadStatus, save_flag
 
-# low concurrency default to avoid errors from remote site,
-# such as 503 - Service Temporarily Unavailable
+# usar poca concurrencia por defecto para evitar errores del sitio remoto,
+# como 503 - Servicio temporalmente no disponible
 DEFAULT_CONCUR_REQ = 5
 MAX_CONCUR_REQ = 1000
 

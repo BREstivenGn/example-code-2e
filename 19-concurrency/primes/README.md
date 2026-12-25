@@ -1,16 +1,11 @@
-# Race condition in orignal procs.py
+# Condición de carrera en el `procs.py` original
 
-Thanks to reader Michael Albert who noticed the code I published during the Early Release had a race condition in `proc.py`.
+Gracias al lector Michael Albert, que detectó una condición de carrera en el código que publiqué durante la publicación anticipada.
 
-If you are curious,
-[this diff](https://github.com/fluentpython/example-code-2e/commit/2c1230579db99738a5e5e6802063bda585f6476d)
-shows the bug and how I fixed it—but note that I later refactored
-the example to delegate parts of `main` to the `start_jobs` and `report` functions.
+Si tienes curiosidad, [esta comparación](https://github.com/fluentpython/example-code-2e/commit/2c1230579db99738a5e5e6802063bda585f6476d) muestra el error y cómo lo corregí. Más adelante refactoricé el ejemplo para delegar partes de `main` a las funciones `start_jobs` y `report`.
 
-The problem was that I ended the `while` loop that retrieved the results when the `jobs` queue was empty.
-However, it was possible that the queue was empty but there were still processes working.
-If that happened, one or more results would not be reported.
-I did not notice the problem when I tested my original code,
-but Albert showed that adding a `sleep(1)` call before the `if jobs.empty()` line made the bug occur frequently.
-I adopted one of his solutions: have the `worker` function send back a `PrimeResult` with `n = 0` as a sentinel,
-to let the main loop know that the process had completed, ending the loop when all processes were done.
+El problema era que terminaba el bucle `while` que recuperaba los resultados cuando la cola `jobs` estaba vacía. Sin embargo, podía haber procesos que siguieran trabajando aunque la cola estuviera vacía. En ese caso quedaban uno o más resultados sin informar.
+
+No detecté el problema al probar el código original. Albert mostró que al añadir `sleep(1)` antes de la línea `if jobs.empty()` el error aparecía con frecuencia.
+
+Adopté una de sus soluciones: hacer que `worker` devuelva un `PrimeResult` con `n = 0` como señal de finalización. Así el bucle principal sabe cuándo ha terminado cada proceso y puede finalizar cuando todos hayan acabado.

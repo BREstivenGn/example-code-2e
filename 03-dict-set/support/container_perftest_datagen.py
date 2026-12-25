@@ -15,7 +15,7 @@ needles = array.array('d')
 sample = {1 / random.random() for i in range(SAMPLE_LEN)}
 print(f'initial sample: {len(sample)} elements')
 
-# complete sample, in case duplicate random numbers were discarded
+# completar la muestra por si se descartaron números aleatorios duplicados
 while len(sample) < SAMPLE_LEN:
     sample.add(1 / random.random())
 

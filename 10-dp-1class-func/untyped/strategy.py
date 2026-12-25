@@ -1,5 +1,5 @@
 # strategy.py
-# Strategy pattern -- function-based implementation
+# Patrón Strategy: implementación con funciones
 
 """
 # tag::STRATEGY_TESTS[]

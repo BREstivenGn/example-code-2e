@@ -183,7 +183,7 @@ def test_quicksort():
     assert got == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 
-# Example from Structure and Interpretation of Computer Programs
+# Ejemplo de Structure and Interpretation of Computer Programs
 # https://mitpress.mit.edu/sites/default/files/sicp/full-text/sicp/book/node12.html
 
 newton_src = """

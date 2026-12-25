@@ -1,5 +1,5 @@
 # tag::DIALCODES[]
-# dial codes of the top 10 most populous countries
+# códigos telefónicos de los 10 países más poblados
 DIAL_CODES = [
         (86, 'China'),
         (91, 'India'),

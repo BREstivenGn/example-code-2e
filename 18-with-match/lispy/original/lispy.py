@@ -71,7 +71,7 @@ def read(inport):
         elif token in quotes: return [quotes[token], read(inport)]
         elif token is eof_object: raise SyntaxError('unexpected EOF in list')
         else: return atom(token)
-    # body of read:
+    # cuerpo de read:
     token1 = inport.next_token()
     return eof_object if token1 is eof_object else read_ahead(token1)
 
@@ -122,7 +122,7 @@ def repl(prompt='lispy> ', inport=InPort(sys.stdin), out=sys.stdout):
 class Env(dict):
     "An environment: a dict of {'var':val} pairs, with an outer Env."
     def __init__(self, parms=(), args=(), outer=None):
-        # Bind parm list to corresponding args, or single parm to list of args
+        # Vincular la lista de parámetros a los argumentos correspondientes, o un parámetro único a la lista de argumentos
         self.outer = outer
         if isa(parms, Symbol):
             self.update({parms:list(args)})

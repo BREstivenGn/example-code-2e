@@ -30,8 +30,8 @@ class FibonacciGenerator:
         return self
 # end::FIBO_BY_HAND[]
 
-# for comparison, this is the usual implementation of a Fibonacci
-# generator in Python:
+# para comparar, esta es la implementación habitual de un generador
+# de Fibonacci en Python:
 
 
 def fibonacci():

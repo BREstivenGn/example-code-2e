@@ -39,7 +39,7 @@ class TransformDict(MutableMapping):
             raise TypeError(
                 f'expected a callable, got {transform.__class__!r}')
         self._transform = transform
-        # transformed => original
+        # transformado => original
         self._original = {}
         self._data = {}
         if init_dict:
@@ -59,7 +59,7 @@ class TransformDict(MutableMapping):
         """This is TransformDict's transformation function"""
         return self._transform
 
-    # Minimum set of methods required for MutableMapping
+    # Conjunto mínimo de métodos requeridos para MutableMapping
 
     def __len__(self):
         return len(self._data)
@@ -80,7 +80,7 @@ class TransformDict(MutableMapping):
         del self._data[transformed]
         del self._original[transformed]
 
-    # Methods overridden to mitigate the performance overhead.
+    # Métodos sobrescritos para reducir el coste de rendimiento.
 
     def clear(self):
         """D.clear() -> None.  Remove all items from D."""
@@ -114,7 +114,7 @@ class TransformDict(MutableMapping):
         transformed, value = self._data.popitem()
         return self._original.pop(transformed), value
 
-    # Other methods
+    # Otros métodos
 
     def copy(self):
         """D.copy() -> a shallow copy of D"""
@@ -135,6 +135,6 @@ class TransformDict(MutableMapping):
         try:
             equiv = dict(self)
         except TypeError:
-            # Some keys are unhashable, fall back on .items()
+            # Algunas claves no admiten hash; usar .items() como alternativa
             equiv = list(self.items())
         return f'{self.__class__.__name__}({self._transform!r}, {equiv!r})'

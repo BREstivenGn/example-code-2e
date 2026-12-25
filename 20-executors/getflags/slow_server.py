@@ -43,7 +43,7 @@ class SlowHTTPRequestHandler(SimpleHTTPRequestHandler):
         print(f'{cc} delay: {delay:0.2}s')
         time.sleep(delay)
         if random() < self.error_rate:
-            # HTTPStatus.IM_A_TEAPOT requires Python >= 3.9
+            # HTTPStatus.IM_A_TEAPOT requiere Python >= 3.9
             try:
                 self.send_error(HTTPStatus.IM_A_TEAPOT, "I'm a Teapot")
             except BrokenPipeError as exc:
@@ -58,8 +58,8 @@ class SlowHTTPRequestHandler(SimpleHTTPRequestHandler):
                 finally:
                     f.close()
 
-# The code in the `if` block below, including comments, was copied
-# and adapted from the `http.server` module of Python 3.9
+# El código del bloque `if` siguiente, incluidos los comentarios, se copió
+# y adaptó del módulo `http.server` de Python 3.9
 # https://github.com/python/cpython/blob/master/Lib/http/server.py
 
 if __name__ == '__main__':
@@ -85,16 +85,16 @@ if __name__ == '__main__':
                             directory=args.directory,
                             error_rate=args.error_rate)
 
-    # ensure dual-stack is not disabled; ref #38907
+    # asegurar que la pila dual no esté deshabilitada. Véase #38907
     class DualStackServer(ThreadingHTTPServer):
         def server_bind(self):
-            # suppress exception when protocol is IPv4
+            # suprimir la excepción cuando el protocolo es IPv4
             with contextlib.suppress(Exception):
                 self.socket.setsockopt(
                     socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
             return super().server_bind()
 
-    # test is a top-level function in http.server omitted from __all__
+    # test es una función de nivel superior en http.server omitida de __all__
     server.test(  # type: ignore
         HandlerClass=handler_class,
         ServerClass=DualStackServer,

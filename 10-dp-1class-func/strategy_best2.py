@@ -1,6 +1,6 @@
 # strategy_best2.py
-# Strategy pattern -- function-based implementation
-# selecting best promotion from current module globals
+# Patrón Strategy: implementación con funciones
+# seleccionar la mejor promoción de las variables globales del módulo actual
 
 """
     >>> from decimal import Decimal

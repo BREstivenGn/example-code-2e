@@ -1,4 +1,4 @@
-# adapted from Alex Martelli's example in "Re-learning Python"
+# adaptado del ejemplo de Alex Martelli en "Re-learning Python"
 # http://www.aleax.it/Python/accu04_Relearn_Python_alex.pdf
 # (slide 41) Ex: lines-by-word file index
 
@@ -17,12 +17,12 @@ with open(sys.argv[1], encoding='utf-8') as fp:
             word = match.group()
             column_no = match.start() + 1
             location = (line_no, column_no)
-            # this is ugly; coded like this to make a point
+            # esta forma es poco elegante y se usa para ilustrar una idea
             occurrences = index.get(word, [])  # <1>
             occurrences.append(location)       # <2>
             index[word] = occurrences          # <3>
 
-# display in alphabetical order
+# mostrar en orden alfabético
 for word in sorted(index, key=str.upper):  # <4>
     print(word, index[word])
 # end::INDEX0[]

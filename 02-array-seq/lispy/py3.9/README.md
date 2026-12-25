@@ -1,33 +1,31 @@
-# Changes from the original
+# Cambios respecto al original
 
-While adapting Peter Norvig's [lis.py](https://github.com/norvig/pytudes/blob/705c0a335c1811a203e79587d7d41865cf7f41c7/py/lis.py) for
-use in _Fluent Python, Second Edition_, I made a few changes for didactic reasons.
+Al adaptar el archivo de Peter Norvig [lis.py](https://github.com/norvig/pytudes/blob/705c0a335c1811a203e79587d7d41865cf7f41c7/py/lis.py) para su uso en _Fluent Python, Second Edition_, hice algunos cambios por motivos didácticos.
 
 _Luciano Ramalho_
 
-## Major changes
+## Cambios principales
 
-* Make the `lambda` form accept more than one expression as the body. This is consistent with [_Scheme_ syntax](https://web.mit.edu/scheme_v9.2/doc/mit-scheme-ref/Lambda-Expressions.html), and provides a useful example for the book. To implement this:
-    * In `Procedure.__call__`: evaluate `self.body` as a list of expressions, instead of a single expression. Return the value of the last expression.
-    * In `evaluate()`: when processing `lambda`, unpack expression into `(_, parms, *body)`, to accept a list of expressions as the body.
-* Remove the `global_env` global `dict`. It is only used as a default value for the `env` parameter in `evaluate()`, but it is unsafe to use mutable data structures as parameter default values. To implement this:
-    * In `repl()`: create local variable `global_env` and pass it as the `env` paramater of `evaluate()`.
-    * In `evaluate()`, remove `global_env` default value for `env`.
-* Rewrite the custom test script
+* Hacer que la forma `lambda` acepte más de una expresión en el cuerpo. Esto coincide con la [sintaxis de Scheme](https://web.mit.edu/scheme_v9.2/doc/mit-scheme-ref/Lambda-Expressions.html) y ofrece un ejemplo útil para el libro. Para implementarlo:
+    * En `Procedure.__call__`: evaluar `self.body` como una lista de expresiones y devolver el valor de la última.
+    * En `evaluate()`: al procesar `lambda`, desempaquetar la expresión en `(_, parms, *body)` para aceptar una lista de expresiones.
+* Eliminar el diccionario global `global_env`. Solo se usa como valor predeterminado de `env` en `evaluate()`, pero usar estructuras mutables como valores predeterminados no es seguro. Para implementarlo:
+    * En `repl()`: crear la variable local `global_env` y pasarla como parámetro `env` a `evaluate()`.
+    * En `evaluate()`, eliminar `global_env` como valor predeterminado de `env`.
+* Reescribir el script de pruebas personalizado
 [lispytest.py](https://github.com/norvig/pytudes/blob/705c0a335c1811a203e79587d7d41865cf7f41c7/py/lispytest.py) as 
 [lis_test.py](https://github.com/fluentpython/example-code-2e/blob/master/02-array-seq/lispy/py3.9/lis_test.py):
-a standard [pytest](https://docs.pytest.org) test suite including new test cases, preserving all Norvig's test cases for
+una suite estándar de [pytest](https://docs.pytest.org) con casos nuevos, conservando todos los casos de Norvig para
 [lis.py](https://github.com/norvig/pytudes/blob/705c0a335c1811a203e79587d7d41865cf7f41c7/py/lis.py)
-but removing the test cases for the features implemented only in
+y eliminando los casos de funciones implementadas solo en
 [lispy.py](https://github.com/norvig/pytudes/blob/705c0a335c1811a203e79587d7d41865cf7f41c7/py/lispy.py).
 
 
-## Minor changes
+## Cambios menores
 
-Cosmetic changes to make the code look more familiar to
-Python programmers, the audience of _Fluent Python_.
+Cambios de estilo para que el código resulte más familiar a los programadores de Python, el público de _Fluent Python_.
 
-* Rename `eval()` to `evaluate()`, to avoid confusion with Python's `eval` built-in function.
-* Refer to the list class as `list` instead of aliasing as `List`, to avoid confusion with `typing.List` which is often imported as `List`.
-* Import `collections.ChainMap` as `ChainMap` instead of `Environment`.
+* Renombrar `eval()` como `evaluate()` para evitar confusiones con la función incorporada `eval` de Python.
+* Usar `list` para la clase de listas en vez del alias `List`, que suele usarse para importar `typing.List`.
+* Importar `collections.ChainMap` como `ChainMap` en lugar de `Environment`.
 

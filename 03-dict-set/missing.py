@@ -85,7 +85,7 @@ class SimpleMappingSub(abc.Mapping):
     def __init__(self, *args, **kwargs):
         self._data = dict(*args, **kwargs)
 
-    # next three methods: abstract in ABC
+    # los tres métodos siguientes son abstractos en la ABC
     def __getitem__(self, key):
         return self._data[key]
 
@@ -95,7 +95,7 @@ class SimpleMappingSub(abc.Mapping):
     def __iter__(self):
         return iter(self._data)
 
-    # never called by instances of this class
+    # nunca lo llaman las instancias de esta clase
     def __missing__(self, key):
         return self[_upper(key)]
 

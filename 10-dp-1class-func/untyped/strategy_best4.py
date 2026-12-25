@@ -1,7 +1,7 @@
 # strategy_best4.py
-# Strategy pattern -- function-based implementation
-# selecting best promotion from list of functions
-# registered by a decorator
+# Patrón Strategy: implementación con funciones
+# seleccionar la mejor promoción de la lista de funciones
+# registrada por un decorador
 
 """
     >>> joe = Customer('John Doe', 0)

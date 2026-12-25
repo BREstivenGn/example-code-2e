@@ -110,7 +110,7 @@ class Vector2d:
     def __iter__(self):
         return (i for i in (self.x, self.y))  # <6>
 
-    # remaining methods: same as previous Vector2d
+    # métodos restantes: iguales a los de Vector2d anterior
 # end::VECTOR2D_V3_PROP[]
 
     def __repr__(self):

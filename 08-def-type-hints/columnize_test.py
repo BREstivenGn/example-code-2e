@@ -47,8 +47,8 @@ def test_columnize_8_in_3():
 
 
 def test_columnize_8_in_5():
-    # Not the right number of columns, but the right number of rows.
-    # This actually looks better, so it's OK!
+    # El número de columnas es incorrecto, pero el de filas es correcto.
+    # ¡En realidad se ve mejor así, así que está bien!
     sequence = 'ABCDEFGH'
     expected = [
         ('A', 'C', 'E', 'G'),
@@ -59,8 +59,8 @@ def test_columnize_8_in_5():
 
 
 def test_columnize_7_in_5():
-    # Not the right number of columns, but the right number of rows.
-    # This actually looks better, so it's OK!
+    # El número de columnas es incorrecto, pero el de filas es correcto.
+    # ¡En realidad se ve mejor así, así que está bien!
     sequence = 'ABCDEFG'
     expected = [
         ('A', 'C', 'E', 'G'),

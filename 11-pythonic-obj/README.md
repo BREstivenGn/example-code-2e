@@ -1,6 +1,6 @@
-# A Pythonic Object
+# Un objeto al estilo Python
 
-Sample code for Chapter 11 of _Fluent Python 2e_ by Luciano Ramalho (O'Reilly, 2020)
+Código de ejemplo del capítulo 11 de _Fluent Python 2e_, de Luciano Ramalho (O'Reilly, 2020).
 
-The _memtest.py_ script takes a module name in the command line and loads it.
-Assuming the module defines a class named `Vector`, _memtest.py_ creates a list with 10 million instances, reporting the memory usage before and after the list is created.
+El script _memtest.py_ recibe el nombre de un módulo en la línea de comandos y lo carga.
+Si el módulo define una clase llamada `Vector`, _memtest.py_ crea una lista con 10 millones de instancias e informa del uso de memoria antes y después de crearla.

@@ -1,5 +1,5 @@
 # strategy_param2.py
-# Strategy pattern — parametrized with callable
+# Patrón Strategy: parametrizado con un objeto invocable
 
 """
     >>> joe = Customer('John Doe', 0)

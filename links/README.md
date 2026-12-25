@@ -1,6 +1,5 @@
-This file is deployed as `.htaccess` to the FPY.LI domain
-to map short URLs in Fluent Python to the original URLs.
+Este archivo se publica como `.htaccess` en el dominio FPY.LI para redirigir las URL cortas de Fluent Python a sus direcciones originales.
 
-To update it, I use tools in this other repo:
+Para actualizarlo utilizo las herramientas de este otro repositorio:
 
 https://github.com/pythonfluente/pythonfluente2e

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- encoding: utf-8 -*-
 
-# ISO-2709 file reader
+# lector de archivos ISO-2709
 #
 # Copyright (C) 2010 BIREME/PAHO/WHO
 #
@@ -47,9 +47,9 @@ class IsoFile(object):
 
     def read(self, size):
         ''' read and drop all CR and LF characters '''
-        # TODO: this is inneficient but works, patches accepted!
-        # NOTE: our fixtures include files which have no linebreaks,
-        # files with CR-LF linebreaks and files with LF linebreaks
+        # TODO: es ineficiente, pero funciona. ¡Se aceptan mejoras!
+        # NOTA: los archivos de prueba incluyen archivos sin saltos de línea,
+        # archivos con saltos CR-LF y archivos con saltos LF
         chunks = []
         count = 0
         while count < size:
@@ -71,7 +71,7 @@ class IsoFile(object):
 class IsoRecord(object):
     label_part_names = ('rec_len rec_status impl_codes indicator_len identifier_len'
                         ' base_addr user_defined'
-                        # directory map:
+                        # mapa del directorio:
                         ' fld_len_len start_len impl_len reserved').split()
     rec_len = 0
 

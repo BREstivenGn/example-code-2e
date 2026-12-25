@@ -14,7 +14,7 @@ XML_SAMPLE = """
 """.strip()
 
 
-# using plain dicts
+# usando diccionarios normales
 
 def test_1() -> None:
     xml = to_xml({

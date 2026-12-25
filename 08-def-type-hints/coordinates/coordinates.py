@@ -1,4 +1,4 @@
-# This example uses the geolib library:
+# Este ejemplo usa la biblioteca geolib:
 # https://pypi.org/project/geolib/
 
 """

@@ -19,8 +19,8 @@ __author__ = 'Marcel Hellkamp'
 __version__ = '0.12.19'
 __license__ = 'MIT'
 
-# The gevent server adapter needs to patch some modules before they are imported
-# This is why we parse the commandline parameters here but handle them later
+# El adaptador del servidor gevent necesita modificar algunos módulos antes de importarlos
+# Por eso analizamos aquí los parámetros de la línea de comandos y los procesamos después
 if __name__ == '__main__':
     from optparse import OptionParser
     _cmd_parser = OptionParser(usage="usage: %prog [options] package.module:app")
@@ -57,26 +57,26 @@ except ImportError: # pragma: no cover
 
 
 
-# We now try to fix 2.5/2.6/3.1/3.2 incompatibilities.
-# It ain't pretty but it works... Sorry for the mess.
+# Ahora intentamos corregir las incompatibilidades entre 2.5/2.6/3.1/3.2.
+# No es elegante, pero funciona. Disculpa el desorden.
 
 py   = sys.version_info
 py3k = py >= (3, 0, 0)
 py25 = py <  (2, 6, 0)
 py31 = (3, 1, 0) <= py < (3, 2, 0)
 
-# Workaround for the missing "as" keyword in py3k.
+# Solución alternativa para la ausencia de la palabra clave "as" en Python 3.
 def _e(): return sys.exc_info()[1]
 
-# Workaround for the "print is a keyword/function" Python 2/3 dilemma
-# and a fallback for mod_wsgi (resticts stdout/err attribute access)
+# Solución alternativa al dilema de Python 2/3 entre print como palabra clave o función
+# y una alternativa para mod_wsgi (restringe el acceso a atributos de stdout/err)
 try:
     _stdout, _stderr = sys.stdout.write, sys.stderr.write
 except IOError:
     _stdout = lambda x: sys.stdout.write(x)
     _stderr = lambda x: sys.stderr.write(x)
 
-# Lots of stdlib and builtin differences.
+# Muchas diferencias entre la biblioteca estándar y los elementos incorporados.
 if py3k:
     import http.client as httplib
     import _thread as thread
@@ -122,7 +122,7 @@ else: # 2.x
     json_loads = json_lds
     eval(compile('def _raise(*a): raise a[0], a[1], a[2]', '<py3fix>', 'exec'))
 
-# Some helpers for string/byte handling
+# Funciones auxiliares para cadenas y bytes
 def tob(s, enc='utf8'):
     return s.encode(enc) if isinstance(s, unicode) else bytes(s)
 def touni(s, enc='utf8', err='strict'):
@@ -137,15 +137,15 @@ if py31:
         def close(self): pass # Keep wrapped buffer open.
 
 
-# A bug in functools causes it to break if the wrapper is an instance method
+# Un error en functools hace que falle si el envoltorio es un método de instancia
 def update_wrapper(wrapper, wrapped, *a, **ka):
     try: functools.update_wrapper(wrapper, wrapped, *a, **ka)
     except AttributeError: pass
 
 
 
-# These helpers are used at module level and need to be defined first.
-# And yes, I know PEP-8, but sometimes a lower-case classname makes more sense.
+# Estas funciones auxiliares se usan en el módulo y deben definirse primero.
+# Sí, conozco PEP 8, pero a veces tiene más sentido un nombre de clase en minúsculas.
 
 def depr(message, hard=False):
     warnings.warn(message, DeprecationWarning, stacklevel=3)
@@ -435,7 +435,7 @@ class Router(object):
                         target, getargs = rules[match.lastindex - 1]
                         return target, getargs(path) if getargs else {}
 
-        # No matching route found. Collect alternative methods for 405 response
+        # No se encontró una ruta coincidente. Recopilar métodos alternativos para responder 405
         allowed = set([])
         nocheck = set(methods)
         for method in set(self.static) - nocheck:
@@ -450,7 +450,7 @@ class Router(object):
             allow_header = ",".join(sorted(allowed))
             raise HTTPError(405, "Method not allowed.", Allow=allow_header)
 
-        # No matching route and no alternative method found. We give up
+        # No se encontró una ruta ni un método alternativo.
         raise HTTPError(404, "Not found: " + repr(path))
 
 
@@ -603,7 +603,7 @@ class Bottle(object):
         self.router = Router() # Maps requests to :class:`Route` instances.
         self.error_handler = {}
 
-        # Core plugins
+        # Complementos principales
         self.plugins = [] # List of installed plugins.
         if self.config['autojson']:
             self.install(JSONPlugin())
@@ -810,7 +810,7 @@ class Bottle(object):
         plugins = makelist(apply)
         skiplist = makelist(skip)
         def decorator(callback):
-            # TODO: Documentation and tests
+            # TODO: documentación y pruebas
             if isinstance(callback, basestring): callback = load(callback)
             for rule in makelist(path) or yieldroutes(callback):
                 for verb in makelist(method):
@@ -889,25 +889,25 @@ class Bottle(object):
         iterable of strings and iterable of unicodes
         """
 
-        # Empty output is done here
+        # La salida vacía se gestiona aquí
         if not out:
             if 'Content-Length' not in response:
                 response['Content-Length'] = 0
             return []
-        # Join lists of byte or unicode strings. Mixed lists are NOT supported
+        # Unir listas de cadenas de bytes o Unicode. No se admiten listas mixtas
         if isinstance(out, (tuple, list))\
         and isinstance(out[0], (bytes, unicode)):
             out = out[0][0:0].join(out) # b'abc'[0:0] -> b''
-        # Encode unicode strings
+        # Codificar cadenas Unicode
         if isinstance(out, unicode):
             out = out.encode(response.charset)
-        # Byte Strings are just returned
+        # Las cadenas de bytes se devuelven directamente
         if isinstance(out, bytes):
             if 'Content-Length' not in response:
                 response['Content-Length'] = len(out)
             return [out]
-        # HTTPError or HTTPException (recursive, because they may wrap anything)
-        # TODO: Handle these explicitly in handle() or make them iterable.
+        # HTTPError o HTTPException (recursivo, porque pueden contener cualquier objeto)
+        # TODO: gestionarlos explícitamente en handle() o hacerlos iterables.
         if isinstance(out, HTTPError):
             out.apply(response)
             out = self.error_handler.get(out.status_code, self.default_error_handler)(out)
@@ -916,14 +916,14 @@ class Bottle(object):
             out.apply(response)
             return self._cast(out.body)
 
-        # File-like objects.
+        # Objetos similares a archivos.
         if hasattr(out, 'read'):
             if 'wsgi.file_wrapper' in request.environ:
                 return request.environ['wsgi.file_wrapper'](out)
             elif hasattr(out, 'close') or not hasattr(out, '__iter__'):
                 return WSGIFileWrapper(out)
 
-        # Handle Iterables. We peek into them to detect their inner type.
+        # Gestionar iterables. Inspeccionar su contenido para detectar el tipo interno.
         try:
             iout = iter(out)
             first = next(iout)
@@ -939,7 +939,7 @@ class Bottle(object):
             if not self.catchall: raise
             first = HTTPError(500, 'Unhandled exception', _e(), format_exc())
 
-        # These are the inner types allowed in iterator or generator objects.
+        # Estos son los tipos internos permitidos en iteradores o generadores.
         if isinstance(first, HTTPResponse):
             return self._cast(first)
         elif isinstance(first, bytes):
@@ -1218,8 +1218,8 @@ class BaseRequest(object):
             instances of :class:`cgi.FieldStorage` (file uploads).
         """
         post = FormsDict()
-        # We default to application/x-www-form-urlencoded for everything that
-        # is not multipart and take the fast path (also: 3.1 workaround)
+        # Usamos application/x-www-form-urlencoded por defecto para todo lo que
+        # no sea multipart y seguimos la vía rápida (también resuelve un problema de 3.1)
         if not self.content_type.startswith('multipart/'):
             pairs = _parse_qsl(tonat(self._get_body_string(), 'latin1'))
             for key, value in pairs:
@@ -1264,7 +1264,7 @@ class BaseRequest(object):
         http = env.get('HTTP_X_FORWARDED_PROTO') or env.get('wsgi.url_scheme', 'http')
         host = env.get('HTTP_X_FORWARDED_HOST') or env.get('HTTP_HOST')
         if not host:
-            # HTTP 1.1 requires a Host-header. This is for HTTP/1.0 clients.
+            # HTTP 1.1 requiere la cabecera Host. Esto es para clientes HTTP/1.0.
             host = env.get('SERVER_NAME', '127.0.0.1')
             port = env.get('SERVER_PORT')
             if port and port != ('80' if http == 'http' else '443'):
@@ -1455,7 +1455,7 @@ class BaseResponse(object):
     default_status = 200
     default_content_type = 'text/html; charset=UTF-8'
 
-    # Header blacklist for specific response codes
+    # Lista de cabeceras excluidas para códigos de respuesta específicos
     # (rfc2616 section 10.2.3 and 10.3.5)
     bad_headers = {
         204: set(('Content-Type',)),

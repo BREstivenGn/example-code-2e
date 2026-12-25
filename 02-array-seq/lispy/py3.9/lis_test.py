@@ -21,8 +21,8 @@ def test_parse(source: str, expected: Expression) -> None:
 
 ########################################################## tests for evaluate
 
-# Norvig's tests are not isolated: they assume the
-# same environment from first to last test.
+# Las pruebas de Norvig no están aisladas: suponen
+# el mismo entorno desde la primera hasta la última prueba.
 global_env_for_first_test = standard_env()
 
 @mark.parametrize( 'source, expected', [
@@ -73,7 +73,7 @@ def test_evaluate(source: str, expected: Optional[Expression]) -> None:
 def std_env() -> Environment:
     return standard_env()
 
-# tests for cases in evaluate
+# pruebas de casos en evaluate
 
 def test_evaluate_variable() -> None:
     env = Environment({'x': 10})

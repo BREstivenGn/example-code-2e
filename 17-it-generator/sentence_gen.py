@@ -23,6 +23,6 @@ class Sentence:
             yield word  # <2>
         # <3>
 
-# done! <4>
+# ¡listo! <4>
 
 # end::SENTENCE_GEN[]

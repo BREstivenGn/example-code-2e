@@ -1,36 +1,35 @@
-# Norvig's originals and updates
+# Originales de Norvig y modificaciones
 
-This directory contains:
+Este directorio contiene lo siguiente.
 
 * `original/`:
-Norvig's [`lis.py`](https://github.com/norvig/pytudes/blob/c33cd6835a506a57d9fe73e3a8317d49babb13e8/py/lis.py),
-[`lispy.py`](https://github.com/norvig/pytudes/blob/c33cd6835a506a57d9fe73e3a8317d49babb13e8/py/lispy.py), and the `lispytest.py` custom test script for testing both;
-* `py3.10/`: `lis.py` with type hints, pattern matching, and minor edits—requires Python 3.10.
+Los archivos de Norvig [`lis.py`](https://github.com/norvig/pytudes/blob/c33cd6835a506a57d9fe73e3a8317d49babb13e8/py/lis.py),
+[`lispy.py`](https://github.com/norvig/pytudes/blob/c33cd6835a506a57d9fe73e3a8317d49babb13e8/py/lispy.py), y el script de pruebas personalizado `lispytest.py` para probar ambos.
+* `py3.10/`: `lis.py` con anotaciones de tipos, coincidencia de patrones y pequeños cambios. Requiere Python 3.10.
 
-The `py3.10/` directory also has `lis_test.py` to run with
+El directorio `py3.10/` también incluye `lis_test.py` para ejecutar con
 [pytest](https://docs.pytest.org), including the
 [`lis_tests` suite](https://github.com/norvig/pytudes/blob/60168bce8cdfacf57c92a5b2979f0b2e95367753/py/lispytest.py#L5)
-from `original/lispytest.py`,
-and additional separate tests for each expression and special form handled by `evaluate`.
+de `original/lispytest.py`,
+y pruebas adicionales para cada expresión y forma especial que maneja `evaluate`.
 
 
-## Provenance, Copyright and License
+## Procedencia, derechos de autor y licencia
 
-`lis.py` is
-[published](https://github.com/norvig/pytudes/blob/c33cd6835a506a57d9fe73e3a8317d49babb13e8/py/lis.py)
-in the [norvig/pytudes](https://github.com/norvig/pytudes) repository on Github.
-The copyright holder is Peter Norvig and the code is licensed under the
+`lis.py` se [publicó](https://github.com/norvig/pytudes/blob/c33cd6835a506a57d9fe73e3a8317d49babb13e8/py/lis.py)
+en el repositorio [norvig/pytudes](https://github.com/norvig/pytudes) de GitHub.
+Los derechos de autor pertenecen a Peter Norvig y el código se distribuye bajo la
 [MIT license](https://github.com/norvig/pytudes/blob/60168bce8cdfacf57c92a5b2979f0b2e95367753/LICENSE).
 
 
-## Changes to Norvig's code
+## Cambios en el código de Norvig
 
-I made small changes to the programs in `original/`:
+Hice pequeños cambios en los programas de `original/`.
 
-* In `lis.py`:
-  * The `Procedure` class accepts a list of expressions as the `body`, and `__call__` evaluates those expressions in order, and returns the value of the last. This is consistent with Scheme's `lambda` syntax and provided a useful example for pattern matching.
-  * In the `elif` block for `'lambda'`, I added the `*` in front of the `*body` variable in the tuple unpacking to capture the expressions as a list, before calling the `Procedure` constructor.
+* En `lis.py`:
+  * La clase `Procedure` acepta una lista de expresiones como `body`. `__call__` las evalúa en orden y devuelve el valor de la última. Esto coincide con la sintaxis de `lambda` en Scheme y ofrece un ejemplo útil de coincidencia de patrones.
+  * En el bloque `elif` de `'lambda'` añadí `*` delante de `body` al desempaquetar la tupla para capturar las expresiones como lista antes de llamar al constructor `Procedure`.
 
-* In `lispy.py` I made [changes and a pull request](https://github.com/norvig/pytudes/pull/106) to make it run on Python 3.
+* En `lispy.py` hice [cambios y una solicitud de incorporación](https://github.com/norvig/pytudes/pull/106) para que funcionara en Python 3.
 
-_Luciano Ramalho<br/>June 29, 2021_
+_Luciano Ramalho<br/>29 de junio de 2021_

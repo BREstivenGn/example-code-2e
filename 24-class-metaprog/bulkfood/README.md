@@ -1,34 +1,22 @@
-# Legacy Class Descriptor and Metaclass Examples
+# Ejemplos antiguos de descriptores de clase y metaclases
 
-Examples from _Fluent Python, First Edition_—Chapter 21, _Class Metaprogramming_,
-that are mentioned in _Fluent Python, Second Edition_—Chapter 25, _Class Metaprogramming_.
+Ejemplos del capítulo 21, _Metaprogramación de clases_, de _Fluent Python, First Edition_, mencionados en el capítulo 25 de la segunda edición.
 
-These examples were developed with Python 3.4.
-They run correctly in Python 3.9, but now it is easier to fullfill the same requirements
-without resorting to class decorators or metaclasses.
+Estos ejemplos se desarrollaron con Python 3.4 y funcionan en Python 3.9. Hoy resulta más sencillo satisfacer los mismos requisitos mediante una clase base con `__init_subclass__` y decoradores que implementen `__set_name__`.
 
-I have preserved them here as examples of class metaprogramming techniques
-that you may find in legacy code, and that can be refactored to simpler code
-using a base class with `__init_subclass__` and decorators implementing `__set_name__`.
+Los conservo como ejemplos de técnicas de metaprogramación que pueden aparecer en código antiguo y que se pueden simplificar.
 
-## Suggested Exercise
+## Ejercicio sugerido
 
-If you'd like to practice the concepts presented in chapters 24 and 25 of
-_Fluent Python, Second Edition_,
-you may to refactor the most advanced example, `model_v8.py` with these changes:
+Para practicar los conceptos de los capítulos 24 y 25 de la segunda edición, puedes refactorizar `model_v8.py` así.
 
-1. Simplify the `AutoStorage` descriptor by implementing `__set_name__`.
-This will allow you to simplify the `EntityMeta` metaclass as well.
+1. Simplifica el descriptor `AutoStorage` implementando `__set_name__`. Esto permitirá simplificar también la metaclase `EntityMeta`.
+2. Reescribe `Entity` para usar `__init_subclass__` y elimina la metaclase `EntityMeta`.
 
-2. Rewrite the `Entity` class to use `__init_subclass__` instead of the `EntityMeta` metaclass—which you can then delete.
+El comportamiento de `bulkfood_v8.py` debe permanecer igual y sus pruebas doctest deben seguir pasando.
 
-Nothing should change in the `bulkfood_v8.py` code, and its doctests should still pass.
-
-To run the doctests while refactoring, it's often convenient to pass the `-f` option,
-to exit the test runner on the first failing test.
+Durante la refactorización puedes usar `-f` para detener la ejecución en la primera prueba fallida.
 
 ```
 $ python3 -m doctest -f bulkfood_v8.py
 ```
-
-Enjoy!

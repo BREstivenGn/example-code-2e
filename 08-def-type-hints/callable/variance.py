@@ -5,7 +5,7 @@ def update(  # <1>
         display: Callable[[float], None]  # <3>
     ) -> None:
     temperature = probe()
-    # imagine lots of control code here
+    # imagina aquí mucho código de control
     display(temperature)
 
 def probe_ok() -> int:  # <4>

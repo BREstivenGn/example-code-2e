@@ -1,41 +1,34 @@
-# Mojifinder: Unicode character search examples
+# Mojifinder: ejemplos de búsqueda de caracteres Unicode
 
-Examples from _Fluent Python, Second Edition_—Chapter 22, _Asynchronous Programming_.
+Ejemplos de _Fluent Python, Second Edition_, del capítulo 22, _Programación asíncrona_.
 
-## How to run `web_mojifinder.py`
+## Cómo ejecutar `web_mojifinder.py`
 
-`web_mojifinder.py` is a Web application built with _[FastAPI](https://fastapi.tiangolo.com/)_.
-To run it, first install _FastAPI_ and an ASGI server.
-The application was tested with _[Uvicorn](https://www.uvicorn.org/)_.
+`web_mojifinder.py` es una aplicación web creada con [FastAPI](https://fastapi.tiangolo.com/).
+Para ejecutarla, instala primero FastAPI y un servidor ASGI. La aplicación se probó con [Uvicorn](https://www.uvicorn.org/).
 
 ```
 $ pip install fastapi uvicorn
-```
-
-Now you can use `uvicorn` to run the app.
-
-```
 $ uvicorn web_mojifinder:app
 ```
 
-Finally, visit http://127.0.0.1:8000/ with your browser to see the search form.
+Visita http://127.0.0.1:8000/ en el navegador para ver el formulario de búsqueda.
 
+## Contenido del directorio
 
-## Directory contents
+Estos archivos se pueden ejecutar como scripts desde la línea de comandos.
 
-These files can be run as scripts directly from the command line:
+- `charindex.py`: biblioteca usada por Mojifinder. También permite buscar desde la terminal.
+- `tcp_mojifinder.py`: servidor de búsqueda Unicode por TCP/IP. Solo depende de la biblioteca estándar de Python 3.9. Usa un cliente telnet.
+- `web_mojifinder_bottle.py`: servicio web Unicode. Depende de `bottle.py` y `static/form.html`. Usa un navegador HTTP como cliente.
 
-- `charindex.py`: libray used by the Mojifinder examples. Also works as CLI search script.
-- `tcp_mojifinder.py`: TCP/IP Unicode search server. Depends only on the Python 3.9 standard library. Use a telnet application as client.
-- `web_mojifinder_bottle.py`: Unicode Web service. Depends on `bottle.py` and `static/form.html`. Use an HTTP browser as client.
+Este programa requiere un servidor ASGI.
 
-This program requires an ASGI server to run it:
+- `web_mojifinder.py`: servicio web Unicode. Depende de FastAPI y de `static/form.html`.
 
-- `web_mojifinder.py`: Unicode Web service. Depends on _[FastAPI](https://fastapi.tiangolo.com/)_ and `static/form.html`.
+Archivos auxiliares:
 
-Support files:
-
-- `bottle.py`: local copy of the single-file _[Bottle](https://bottlepy.org/)_ Web framework.
-- `requirements.txt`: list of dependencies for `web_mojifinder.py`.
-- `static/form.html`: HTML form used by the `web_*` examples.
-- `README.md`: this file 🤓
+- `bottle.py`: copia local del framework web de archivo único [Bottle](https://bottlepy.org/).
+- `requirements.txt`: dependencias de `web_mojifinder.py`.
+- `static/form.html`: formulario HTML usado por los ejemplos `web_*`.
+- `README.md`: este archivo.
