@@ -1,25 +1,25 @@
 """
-vector2d.py: a simplistic class demonstrating some special methods
+vector2d.py: clase sencilla que demuestra algunos métodos especiales
 
-It is simplistic for didactic reasons. It lacks proper error handling,
-especially in the ``__add__`` and ``__mul__`` methods.
+Es sencilla por motivos didácticos. Carece de un manejo adecuado de errores,
+ especialmente en los métodos ``__add__`` y ``__mul__``.
 
-This example is greatly expanded later in the book.
+Este ejemplo se amplía considerablemente más adelante en el libro.
 
-Addition::
+Suma::
 
     >>> v1 = Vector(2, 4)
     >>> v2 = Vector(2, 1)
     >>> v1 + v2
     Vector(4, 5)
 
-Absolute value::
+Valor absoluto::
 
     >>> v = Vector(3, 4)
     >>> abs(v)
     5.0
 
-Scalar multiplication::
+Multiplicación por un escalar::
 
     >>> v * 3
     Vector(9, 12)

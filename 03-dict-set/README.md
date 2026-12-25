@@ -1,21 +1,21 @@
-# Dictionaries and Sets
+# Diccionarios y conjuntos
 
-Sample code for Chapter 3 of _Fluent Python 2e_ by Luciano Ramalho (O'Reilly, 2020)
+Código de ejemplo del capítulo 3 de _Fluent Python 2e_, de Luciano Ramalho (O'Reilly, 2020).
 
-## Running the tests
+## Ejecutar las pruebas
 
-### Doctests
+### Pruebas doctest
 
-Use Python's standard ``doctest`` module, for example:
+Usa el módulo estándar `doctest` de Python, por ejemplo:
 
     $ python3 -m doctest bisect_demo.py -v
 
 ### Jupyter Notebook
 
-Install ``pytest`` and the ``nbval`` plugin:
+Instala `pytest` y el complemento `nbval`:
 
     $ pip install pytest nbval
 
-Run:
+Ejecuta:
 
     $ pytest --nbval

@@ -1,25 +1,25 @@
-# The Python Data Model
+# El modelo de datos de Python
 
-Sample code for Chapter 1 of _Fluent Python 2e_ by Luciano Ramalho (O'Reilly, 2020)
+Código de ejemplo del capítulo 1 de _Fluent Python 2e_, de Luciano Ramalho (O'Reilly, 2020).
 
-## Running the tests
+## Ejecutar las pruebas
 
-### Doctests
+### Pruebas doctest
 
-Use Python's standard ``doctest`` module to check stand-alone doctest file:
+Usa el módulo estándar `doctest` de Python para comprobar el archivo independiente:
 
     $ python3 -m doctest frenchdeck.doctest -v
 
-And to check doctests embedded in a module:
+Para comprobar las pruebas incluidas en un módulo:
 
     $ python3 -m doctest vector2d.py -v
 
 ### Jupyter Notebook
 
-Install ``pytest`` and the ``nbval`` plugin:
+Instala `pytest` y el complemento `nbval`:
 
     $ pip install pytest nbval
 
-Run:
+Ejecuta:
 
     $ pytest --nbval
