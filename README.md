@@ -10,7 +10,7 @@ Los capítulos nuevos de **Fluent Python 2e** se marcan con 🆕.
 
 > Índice de los ejemplos correspondientes a la segunda edición.
 
-Parte / N.º de capítulo|Título|Directorio|1<sup>st</sup> ed. Chapter&nbsp;#
+Parte / N.º de capítulo|Título|Directorio|Capítulo de la 1.ª edición
 ---:|---|---|:---:
 **I – Estructuras de datos**|
 1|El modelo de datos de Python|[01-data-model](01-data-model)|1
